@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NUTRIFII – Signup</title>
+<link rel="icon" href="c:\Users\JANARTHANAN V\Pictures\logo.jpeg">
+
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NUTRIFII – Signup</title>
+<link rel="icon" href="c:\Users\JANARTHANAN V\Pictures\logo.jpeg">
+
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  background:#feffec;
+  height:100vh;
+  overflow:hidden;
+}
+
+.container{
+  display:flex;
+  height:100vh;
+}
+
+
+.left{
+  width:50%;
+  padding:60px;
+  overflow-y:auto;
+  max-height:100vh;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:#005049;
+  margin-bottom:40px;
+}
+
+h1{color:#005049;}
+p{color:#4b6b63; margin-bottom:25px;}
+
+label{
+  font-size:14px;
+  color:#005049;
+}
+
+input, select{
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid #cfded7;
+  margin:8px 0 18px;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:none;
+  background:linear-gradient(90deg,#005049,#0fa47f);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  
+  
+}
+
+
+.form-step{display:none;}
+.form-step.active{display:block;}
+
+
+.right{
+  width:50%;
+  background:linear-gradient(180deg,#005049,#0a7f67);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+
+.avatar-box{
+  width:100%;
+  height:100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-container.active ~ .avatar-box,
+.avatar-box.hidden {
+  display: none;
+}
+
+.video-container {
+  display: none;
+  width: 400px;
+  height: 400px;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg,#005049,#0a7f67);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.video-container.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+
+.right-text{
+  position:absolute;
+  bottom:60px;
+  text-align:center;
+  color:#ffffff;
+  width:80%;
+}
+
+.right-text h2{
+  font-size:26px;
+  margin-bottom:10px;
+}
+.logo img{
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    margin-bottom: -15px;
+    
+}
+.logo {
+    gap: 5px;
+}
+.right-text p{
+  color:#d8fff3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+
+<div class="left">
+
+  <div class="logo"><img src="logo.jpeg" alt=""> NUTRIFII</div>
+
+  
+  <div class="form-step active" id="step1">
+    <h1>Create your account</h1>
+    <p>Start your personalized nutrition journey today</p>
+
+    <label>Full Name</label>
+    <input placeholder="Enter your name">
+
+    <label>Email</label>
+    <input placeholder="Enter your mail">
+
+    <label>Password</label>
+    <input type="password" placeholder="••••••••">
+
+    <button onclick="nextStep()">Create Account →</button>
+  </div>
+
+  <div class="form-step" id="step2">
+    <h1>Personal Details</h1>
+    <p>This helps us personalize your nutrition</p>
+
+    <label>Username</label>
+    <input id="username" placeholder="Username">
+
+    <label>Age</label>
+    <input id="age" type="number" placeholder="Age">
+
+    <label>Height (cm)</label>
+    <input id="height" type="number" placeholder="Height">
+
+    <label>Weight (kg)</label>
+    <input id="weight" type="number" placeholder="Weight">
+
+    <label>Profession</label>
+    <select id="profession">
+      <option>Select Profession</option>
+      <option>Student</option>
+      <option>9–5 Job</option>
+      <option>Night Shift</option>
+      <option>IT Professional</option>
+    </select>
+
+    <button onclick="completeProfile()">Continue →</button>
+  </div>
+
+</div>
+
+
+<div class="right">
+  <div id="avatar" class="avatar-box"></div>
+  
+  <div id="videoContainer" class="video-container">
+    <video id="startVideo" autoplay playsinline>
+      <source src="start.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <div class="right-text">
+    <h2>Your AI-Powered Nutrition Journey</h2>
+    <p>
+      Get personalized meal plans, scan food for instant nutrition info,
+      and track your health goals with AI-powered insights.
+    </p>
+  </div>
+</div>
+
+</div>
+
+<script>
+
+function nextStep(){
+  const name = document.querySelector('.left input').value;
+  const email = document.querySelectorAll('.left input')[1].value;
+  const password = document.querySelectorAll('.left input')[2].value;
+  
+  if (name && email && password) {
+    // Show video on the right side and hide avatar
+    const videoContainer = document.getElementById('videoContainer');
+    const video = document.getElementById('startVideo');
+    const avatar = document.getElementById('avatar');
+    
+    avatar.style.display = 'none';
+    videoContainer.classList.add('active');
+    video.play();
+    
+    // After video ends, hide it and move to step 2
+    video.onended = function() {
+      videoContainer.classList.remove('active');
+      document.getElementById("step1").classList.remove("active");
+      document.getElementById("step2").classList.add("active");
+    };
+    
+    // After 3 seconds also transition (in case video is short or has issues)
+    setTimeout(() => {
+      if (document.getElementById("step1").classList.contains("active")) {
+        videoContainer.classList.remove('active');
+        document.getElementById("step1").classList.remove("active");
+        document.getElementById("step2").classList.add("active");
+      }
+    }, 3000);
+  } else {
+    alert("Please fill all fields!");
+  }
+}
+
+function completeProfile(){
+  const name = document.querySelector('.left input').value;
+  const email = document.querySelectorAll('.left input')[1].value;
+  const username = document.getElementById('username').value;
+  const age = document.getElementById('age').value;
+  const height = document.getElementById('height').value;
+  const weight = document.getElementById('weight').value;
+  const profession = document.getElementById('profession').value;
+  
+  if (username && age && height && weight && profession !== 'Select Profession') {
+    // Save user data to localStorage
+    const userData = {
+      name: name,
+      email: email,
+      username: username,
+      age: age,
+      height: parseInt(height),
+      weight: parseInt(weight),
+      profession: profession
+    };
+    localStorage.setItem('userData', JSON.stringify(userData));
+    
+    // Redirect to profile page
+    window.location.href = 'profile.html';
+  } else {
+    alert("Please fill all details!");
+  }
+}
+
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  75,
+  360 / 360,
+  0.1,
+  1000
+);
+
+const renderer = new THREE.WebGLRenderer({
+  alpha:true,
+  antialias:true
+});
+
+renderer.setSize(360,360);
+renderer.setPixelRatio(window.devicePixelRatio);
+document.getElementById("avatar").appendChild(renderer.domElement);
+
+
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+scene.add(ambientLight);
+
+const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+directionalLight.position.set(5, 5, 5);
+scene.add(directionalLight);
+
+
+const geometry = new THREE.BoxGeometry(1.8,1.8,1.8);
+const material = new THREE.MeshStandardMaterial({
+  color:0x00ffcc,
+  metalness:0.5,
+  roughness:0.2
+});
+
+const avatar = new THREE.Mesh(geometry, material);
+scene.add(avatar);
+
+camera.position.z = 4;
+
+
+function animate(){
+  requestAnimationFrame(animate);
+  avatar.rotation.y += 0.01;
+  avatar.rotation.x += 0.005;
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+
+</body>
+</html>

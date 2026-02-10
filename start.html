@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NUTRIFII</title>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI,sans-serif;
+}
+
+body{
+  background:#feffec;
+}
+
+.container{
+  display:flex;
+  height:100vh;
+}
+
+/* LEFT PANEL */
+.left{
+  width:50%;
+  padding:60px;
+  overflow-y:auto;
+}
+
+/* LOGO */
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:#005049;
+  margin-bottom:40px;
+}
+
+/* COMMON */
+h1{color:#005049;margin-bottom:10px;}
+p{color:#4b6b63;margin-bottom:25px;}
+
+input,select{
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid #cfded7;
+  margin-bottom:18px;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:none;
+  background:linear-gradient(90deg,#005049,#0fa47f);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* SECTIONS */
+.section{display:none;}
+.section.active{display:block;}
+
+/* WELCOME BUTTONS */
+.btn-row{
+  display:flex;
+  gap:15px;
+}
+.btn-outline{
+  background:transparent;
+  border:2px solid #005049;
+  color:#005049;
+}
+
+/* RIGHT PANEL */
+.right{
+  width:50%;
+  background:linear-gradient(180deg,#005049,#0a7f67);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.avatar-box{
+  width:360px;
+  height:360px;
+}
+
+.right-text{
+  position:absolute;
+  bottom:60px;
+  color:white;
+  text-align:center;
+  width:80%;
+}
+.right-text p{color:#d8fff3;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LEFT -->
+<div class="left">
+
+<div class="logo">🌿 NUTRIFII</div>
+
+<!-- WELCOME PAGE -->
+<div class="section active" id="welcome">
+  <h1>Welcome to NutriFii</h1>
+  <p>Your AI-powered nutrition companion.</p>
+
+  <div class="btn-row">
+    <button onclick="showLogin()">Login</button>
+    <button class="btn-outline" onclick="showLogin()">Sign Up</button>
+  </div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div class="section" id="login">
+  <h1>Create your account</h1>
+  <p>Start your personalized nutrition journey</p>
+
+  <input placeholder="Full Name">
+  <input placeholder="Email">
+  <input type="password" placeholder="Password">
+
+  <button onclick="showDetails()">Continue →</button>
+</div>
+
+<!-- DETAILS PAGE -->
+<div class="section" id="details">
+  <h1>Personal Details</h1>
+  <p>This helps us personalize your nutrition</p>
+
+  <input placeholder="Username">
+  <input type="number" placeholder="Age">
+  <input type="number" placeholder="Height (cm)">
+  <input type="number" placeholder="Weight (kg)">
+
+  <select>
+    <option>Select Profession</option>
+    <option>Student</option>
+    <option>9–5 Job</option>
+    <option>Night Shift</option>
+    <option>IT Professional</option>
+  </select>
+
+  <button>Finish →</button>
+</div>
+
+</div>
+
+<!-- RIGHT -->
+<div class="right">
+  <div id="avatar" class="avatar-box"></div>
+
+  <div class="right-text">
+    <h2>Your AI-Powered Nutrition Journey</h2>
+    <p>Smart meal plans, tracking & AI insights</p>
+  </div>
+</div>
+
+</div>
+
+<!-- JS NAVIGATION -->
+<script>
+function showLogin(){
+  hideAll();
+  document.getElementById("login").classList.add("active");
+}
+function showDetails(){
+  hideAll();
+  document.getElementById("details").classList.add("active");
+}
+function hideAll(){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+}
+
+/* THREE.JS AVATAR */
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(75,1,0.1,1000);
+const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
+renderer.setSize(360,360);
+document.getElementById("avatar").appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0xffffff,0.7));
+const light=new THREE.DirectionalLight(0xffffff,1);
+light.position.set(5,5,5);
+scene.add(light);
+
+const cube=new THREE.Mesh(
+  new THREE.BoxGeometry(1.8,1.8,1.8),
+  new THREE.MeshStandardMaterial({color:0x00ffcc})
+);
+scene.add(cube);
+camera.position.z=4;
+
+function animate(){
+  requestAnimationFrame(animate);
+  cube.rotation.y+=0.01;
+  renderer.render(scene,camera);
+}
+animate();
+</script>
+
+</body>
+</html>

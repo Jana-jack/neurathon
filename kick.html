@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welcome | NutriFii</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body{
+  height:100vh;
+  background:#fefdf6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* CONTAINER */
+.wrapper{
+  text-align:center;
+  max-width:480px;
+  padding:20px;
+}
+
+/* LOGO */
+.logo{
+  width:70px;
+  height:70px;
+  background:#0b6b4f;
+  border-radius:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 30px;
+}
+
+.logo span{
+  font-size:32px;
+  color:white;
+}
+
+/* TITLE */
+h1{
+  font-family: Georgia, serif;
+  font-size:36px;
+  color:#1a2f27;
+  margin-bottom:16px;
+}
+
+/* SUBTITLE */
+.subtitle{
+  font-size:17px;
+  color:#5d726a;
+  line-height:1.6;
+  margin-bottom:36px;
+}
+
+/* BUTTONS */
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:16px;
+}
+
+.btn-primary{
+  padding:14px 30px;
+  border-radius:14px;
+  border:none;
+  background:linear-gradient(90deg,#0b6b4f,#0fa47f);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.btn-outline{
+  padding:14px 30px;
+  border-radius:14px;
+  border:2px solid #0b6b4f;
+  background:transparent;
+  color:#0b6b4f;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:480px){
+  h1{font-size:28px;}
+  .buttons{flex-direction:column;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <div class="logo">
+    🌿
+  </div>
+
+  <h1>Welcome to NutriFii</h1>
+
+  <div class="subtitle">
+    Your AI-powered nutrition companion.
+    Get personalized meal plans and track your health goals.
+  </div>
+
+  <div class="buttons">
+    <button class="btn-primary">Sign Up →</button>
+    <button class="btn-outline">Login</button>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title></title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #feffec;
+  --primary: #005049;
+  --primary-light: #0f6f63;
+  --text-dark: #1f3b36;
+}
+
+/* ------------------ NAVBAR ------------------ */
+.navbar {
+  background: var(--primary);
+  padding: 16px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.nav-brand {
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+}
+.nav-brand img {
+  height: 60px;
+  width: 60px;
+  border-radius: 50%;
+  margin-bottom: -20px;
+  margin-right: 10px;
+} 
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  list-style: none;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+.nav-links .login-btn {
+  background: white;
+  color: var(--primary);
+  padding: 12px 24px;
+}
+
+.nav-links .login-btn:hover {
+  background: var(--primary-light);
+  color: white;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* ------------------ GLOBAL ------------------ */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+section {
+  padding: 80px 0;
+}
+
+h1, h2 {
+  color: var(--primary);
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--primary);
+  color: white;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+/* ------------------ HERO ------------------ */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: 42px;
+  margin-bottom: 16px;
+}
+
+.hero-text p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.hero-img {
+  flex: 1;
+}
+
+.hero-img img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* ------------------ FEATURES ------------------ */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card-icon {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+/* ------------------ ABOUT ------------------ */
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: center;
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-text p {
+  font-size: 17px;
+}
+
+.about-img {
+  flex: 1;
+}
+
+.about-img img {
+  width: 100%;
+  border-radius: 20px;
+}
+
+/* ------------------ CTA ------------------ */
+.cta {
+  text-align: center;
+  background: linear-gradient(135deg, #e8f8f2, #ffffff);
+  border-radius: 30px;
+  padding: 70px 20px;
+}
+
+.cta h2 {
+  margin-bottom: 20px;
+}
+/* ------------------ FOOTER ------------------ */
+footer {
+  background: var(--primary);
+  color: white;
+  padding: 50px 0 20px;
+  margin-top: 80px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-section h4 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.footer-section p {
+  font-size: 14px;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  opacity: 0.8;
+}
+
+.footer-section ul li a:hover {
+  opacity: 1;
+  color: #ffd700;
+}
+
+.footer-section.social {
+  display: flex;
+  gap: 15px;
+}
+
+.footer-section.social a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--primary-light);
+  border-radius: 50%;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 18px;
+}
+
+.footer-section.social a:hover {
+  background: #ffd700;
+  color: var(--primary);
+  transform: translateY(-5px);
+}
+
+.footer-divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 20px;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+/* ------------------ ANIMATIONS ------------------ */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+  }
+  50% {
+    box-shadow: 0 20px 40px rgba(15, 111, 99, 0.2);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.reveal.active {
+  animation: slideInUp 0.6s ease forwards;
+}
+
+.hero-text {
+  animation: slideInLeft 0.8s ease forwards;
+}
+
+.hero-img {
+  animation: slideInRight 0.8s ease forwards;
+}
+
+.hero-img img {
+  animation: float 3s ease-in-out infinite;
+}
+
+.card {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.card-icon {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ------------------ ABOUT US BANNER ------------------ */
+.about-banner {
+  background: linear-gradient(135deg, rgba(0, 80, 73, 0.85) 0%, rgba(15, 111, 99, 0.85) 100%), 
+              url('https://images.unsplash.com/photo-1585238341710-4b4e6ceaf59e?w=1200&auto=format&fit=crop') center/cover;
+  background-attachment: fixed;
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+  animation: slideInUp 0.8s ease forwards;
+  position: relative;
+}
+
+.about-banner h2 {
+  color: white;
+  font-size: 36px;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.about-banner p {
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 900px;
+  margin: 0 auto;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px 20px;
+  border-radius: 10px;
+  backdrop-filter: blur(5px);
+}
+
+/* ------------------ RESPONSIVE ------------------ */
+@media(max-width: 768px) {
+  .hero-text h1 {
+    font-size: 32px;
+  }
+  
+  .hero-text,
+  .hero-img {
+    animation: slideInUp 0.6s ease forwards;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="#" class="nav-brand"><img src="logo.jpeg" alt="logo">Nutrifii</a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="index.html" class="login-btn">Login</a></li>
+      <li><a href="index.html" class="login-btn">Sign Up</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ABOUT US SECTION -->
+<section class="about-banner">
+  <div class="container">
+    <h2>About nutrifii</h2>
+    <p>
+      Welcome to nutrifii – your personal nutrition companion designed specifically for Indian food lovers. 
+      We believe that healthy eating doesn't mean abandoning the foods you love. Our mission is to make nutrition 
+      science accessible, culturally relevant, and delicious.
+    </p>
+    <p style="margin-top: 20px;">
+      From traditional dals and rotis to regional specialties like Kerala appam and Punjab's makki di roti, 
+      we help you understand the nutritional value of every dish. Our AI-powered platform combines modern nutrition science 
+      with ancient Ayurvedic wisdom to create personalized diet plans that celebrate Indian cuisine.
+    </p>
+  </div>
+</section>
+
+<!-- HERO -->
+<section class="container hero reveal">
+  <div class="hero-text">
+    <h1>Personalized Indian Diet Plans</h1>
+    <p>
+      From Bajra rotis to protein-rich dals, reach your health goals
+      with food rooted in Indian tradition.
+    </p>
+    <a href="index.html" class="btn">Get Started</a>
+  </div>
+
+  <div class="hero-img">
+    <!-- NUTRIENT RICH INDIAN THALI -->
+    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500" alt="Healthy Indian Thali with nutritious foods">
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="container">
+  <div class="features">
+    
+    <div class="card reveal">
+      <div class="card-icon">🌾</div>
+      <h3>Regional Customization</h3>
+      <p>
+        Tailored to your state—be it Kerala’s coconut-based meals
+        or Punjab’s power-packed staples.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-icon">🪔</div>
+      <h3>Ayurvedic Wisdom</h3>
+      <p>
+        Smart recipes combining modern nutrition science
+        with traditional Indian spices.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-icon">🧺</div>
+      <h3>Local Mandi Lists</h3>
+      <p>
+        Automated grocery lists designed for your nearby
+        vegetable market and kirana store.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-icon">🤝</div>
+      <h3>Desi Community</h3>
+      <p>
+        Track progress and share success with a
+        like-minded Indian wellness community.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="container about reveal">
+  <div class="about-text">
+    <h2>Built for Indian Food, Powered by AI</h2>
+    <p>
+      nutrifii uses intelligent algorithms to calculate macros
+      for complex Indian dishes like Biryani, Sabzi, Poha, and Dal—
+      accounting for spices, cooking styles, and regional variations.
+      No guesswork. Just culturally accurate nutrition.
+    </p>
+  </div>
+
+  <div class="about-img">
+    <img src="https://images.unsplash.com/photo-1580959375944-abd7e991f971?w=500" alt="Nutrient rich Indian spices, lentils and grains">
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="container cta reveal">
+  <h2>Start Your Desi Health Journey Today</h2>
+  <p style="margin-bottom:30px;">
+    Nutrition that respects culture, taste, and tradition.
+  </p>
+  <a href="index.html" class="btn">Get Started</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>nutrifii</h4>
+        <p>
+          Personalized Indian nutrition made simple. 
+          Celebrating tradition, science, and taste in every meal.
+        </p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="index.html">Get Started</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Recipes</a></li>
+          <li><a href="#">Nutrition Guide</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <div class="footer-section social">
+          <a href="#" title="Facebook">f</a>
+          <a href="#" title="Twitter">𝕏</a>
+          <a href="#" title="Instagram">📷</a>
+          <a href="#" title="LinkedIn">in</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-divider">
+      <div class="footer-bottom">
+        <p>&copy; 2026 nutrifii. All rights reserved. | <a href="#" style="color: white; text-decoration: none; opacity: 0.8;">Privacy Policy</a> | <a href="#" style="color: white; text-decoration: none; opacity: 0.8;">Terms of Service</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- JS: SCROLL ANIMATION -->
+<script>
+const reveals = document.querySelectorAll(".reveal");
+
+window.addEventListener("scroll", () => {
+  reveals.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+    const height = window.innerHeight;
+    if (top < height - 100) {
+      el.classList.add("active");
+    }
+  });
+});
+</script>
+
+</body>
+</html>

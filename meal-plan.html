@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meal Planner - MyDesiDiet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #feffec;
+      --primary: #005049;
+      --primary-light: #0f6f63;
+      --text-dark: #1f3b36;
+      --card-shadow: 0 4px 16px rgba(0, 80, 73, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-dark);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ============= SIDEBAR NAVIGATION ============= */
+    .sidebar {
+      width: 80px;
+      background: white;
+      border-right: 1px solid rgba(0, 80, 73, 0.1);
+      padding: 20px 0;
+      position: fixed;
+      height: 100vh;
+      left: 0;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      box-shadow: var(--card-shadow);
+      z-index: 1000;
+    }
+
+    .sidebar-logo {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .nav-item {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .nav-item:hover {
+      background: rgba(0, 80, 73, 0.1);
+      transform: scale(1.1);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      color: white;
+    }
+
+    /* ============= MAIN CONTENT ============= */
+    .main-content {
+      margin-left: 80px;
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    .page-header {
+      margin-bottom: 40px;
+      text-align: center;
+      animation: slideDown 0.6s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .page-subtitle {
+      font-size: 16px;
+      color: #999;
+    }
+
+    /* ============= FOOD GALLERY ============= */
+    .food-gallery-section {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 40px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: #999;
+      margin-bottom: 30px;
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .food-card {
+      background: linear-gradient(135deg, rgba(0, 80, 73, 0.03), rgba(15, 111, 99, 0.05));
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 80, 73, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .food-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      box-shadow: 0 15px 40px rgba(0, 80, 73, 0.2);
+    }
+
+    .food-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      color: white;
+      overflow: hidden;
+      object-fit: cover;
+    }
+
+    .food-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .food-content {
+      padding: 20px;
+    }
+
+    .food-name {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .food-tamil {
+      color: #999;
+      font-size: 13px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .food-description {
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .food-nutrition {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0, 80, 73, 0.1);
+    }
+
+    .nutrition-badge {
+      background: rgba(0, 80, 73, 0.1);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      text-align: center;
+    }
+
+    .food-benefits {
+      font-size: 12px;
+      color: #666;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(0, 80, 73, 0.1);
+    }
+
+    .benefit-item {
+      margin: 4px 0;
+    }
+
+    /* ============= CATEGORY SECTION ============= */
+    .category-section {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 40px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .category-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid rgba(0, 80, 73, 0.1);
+      padding-bottom: 15px;
+    }
+
+    /* ============= MEAL PLAN TABLE ============= */
+    .meal-plan-table {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 40px;
+      box-shadow: var(--card-shadow);
+      overflow-x: auto;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    table thead {
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      color: white;
+    }
+
+    table th {
+      padding: 18px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    table td {
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(0, 80, 73, 0.1);
+    }
+
+    table tbody tr:hover {
+      background: rgba(0, 80, 73, 0.05);
+    }
+
+    table tbody td:first-child {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    table tbody td {
+      color: #666;
+    }
+
+    /* ============= BUTTONS ============= */
+    .btn-primary {
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 80, 73, 0.3);
+    }
+
+    /* ============= RESPONSIVE ============= */
+    @media (max-width: 768px) {
+      .main-content {
+        padding: 20px;
+        margin-left: 80px;
+      }
+
+      .page-title {
+        font-size: 24px;
+      }
+
+      .section-title {
+        font-size: 20px;
+      }
+
+      .food-grid {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        font-size: 12px;
+      }
+
+      table th,
+      table td {
+        padding: 10px 12px;
+      }
+    }
+
+    .main-content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .main-content::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .main-content::-webkit-scrollbar-thumb {
+      background: rgba(0, 80, 73, 0.2);
+      border-radius: 4px;
+    }
+
+    .main-content::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 80, 73, 0.4);
+    }
+    /* ============= MODAL (DOCTOR RESULTS) ============= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+
+    .modal {
+      background: white;
+      width: min(820px, 95%);
+      max-height: 80vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .doctor-item {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(0,80,73,0.08);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .doctor-meta {
+      flex: 1;
+    }
+
+    .doctor-distance {
+      font-size: 13px;
+      color: #666;
+      font-weight: 600;
+    }
+    .sidebar-logo img{
+        height: 60px;
+        width: 60px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ============= SIDEBAR ============= -->
+  <aside class="sidebar">
+    <div class="sidebar-logo"><img src="logo.jpeg" alt=""></div>
+    
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item" title="Home">🏠</a>
+      <a href="meal-plan.html" class="nav-item active" title="Meal Plan">🍽️</a>
+      <a href="#" class="nav-item" title="Find Nutritionist" onclick="findNearbyNutritionists()">🩺</a>
+      <a href="profile.html" class="nav-item" title="Profile">👤</a>
+      <a href="#" class="nav-item" title="Settings">⚙️</a>
+    </nav>
+
+    <div class="nav-item" title="Logout" onclick="logout()" style="cursor: pointer; margin-top: auto;">🚪</div>
+  </aside>
+
+  <!-- ============= MAIN CONTENT ============= -->
+  <main class="main-content">
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <h1 class="page-title">🍲 Smart Meal Planner</h1>
+      <p class="page-subtitle">Personalized Indian & Tamil Nadu traditional foods for your health goals</p>
+    </div>
+
+    <!-- BREAKFAST SECTION -->
+    <section class="food-gallery-section">
+      <h2 class="section-title">🌅 Breakfast (6:00 AM - 9:00 AM)</h2>
+      <p class="section-subtitle">Start your day with energy-boosting traditional meals</p>
+      <div class="food-grid" id="breakfastGrid"></div>
+    </section>
+
+    <!-- LUNCH SECTION -->
+    <section class="food-gallery-section">
+      <h2 class="section-title">☀️ Lunch (12:30 PM - 1:30 PM)</h2>
+      <p class="section-subtitle">Main meal with complete nutrition and traditional flavors</p>
+      <div class="food-grid" id="lunchGrid"></div>
+    </section>
+
+    <!-- DINNER SECTION -->
+    <section class="food-gallery-section">
+      <h2 class="section-title">🌙 Dinner (7:00 PM - 8:30 PM)</h2>
+      <p class="section-subtitle">Light and easy-to-digest evening meals</p>
+      <div class="food-grid" id="dinnerGrid"></div>
+    </section>
+
+    <!-- SNACKS SECTION -->
+    <section class="food-gallery-section">
+      <h2 class="section-title">🥗 Healthy Snacks</h2>
+      <p class="section-subtitle">Nutritious between-meal options</p>
+      <div class="food-grid" id="snacksGrid"></div>
+    </section>
+
+    <!-- TAMIL HEALTH GRAINS -->
+    <section class="food-gallery-section">
+      <h2 class="section-title">🌾 Tamil Nadu Health Grains & Millets</h2>
+      <p class="section-subtitle">Ancient superfoods used for thousands of years</p>
+      <div class="food-grid" id="grainsGrid"></div>
+    </section>
+
+    <!-- DAILY MEAL PLAN TABLE -->
+    <section class="meal-plan-table">
+      <h2 class="section-title">📅 Suggested Weekly Meal Plan</h2>
+      <p class="section-subtitle">Balanced nutrition across all food groups</p>
+      <div class="table-wrapper">
+        <table id="mealPlanTable">
+          <thead>
+            <tr>
+              <th>Meal Time</th>
+              <th>Monday</th>
+              <th>Tuesday</th>
+              <th>Wednesday</th>
+              <th>Thursday</th>
+              <th>Friday</th>
+              <th>Saturday</th>
+              <th>Sunday</th>
+            </tr>
+          </thead>
+          <tbody id="mealTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- DOCTOR / NUTRITIONIST RESULTS MODAL -->
+  <div id="doctorModalOverlay" class="modal-overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="doctorModalTitle">
+      <div class="modal-header">
+        <div>
+          <div id="doctorModalTitle" class="modal-title">Nearby Nutritionists & Dietitians</div>
+          <div id="doctorModalSub" style="font-size:13px;color:#666;margin-top:6px">Results based on your location</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn-primary" onclick="hideDoctorModal()">Close</button>
+        </div>
+      </div>
+      <div id="doctorResultsContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    // Logout function
+    function logout() {
+      localStorage.removeItem('userData');
+      window.location.href = 'index.html';
+    }
+
+    // ============= FOOD DATABASE WITH IMAGE URLS ============= 
+    const foodDatabase = {
+      breakfast: [
+        {
+          name: 'Varagu Upma',
+          tamil: 'தினை உப்மா',
+          emoji: '🥘',
+          description: 'Foxtail millet cooked with vegetables, coconut and curry leaves. Light and energizing.',
+          calories: '250 cal',
+          protein: '8g protein',
+          carbs: '45g carbs',
+          benefits: ['High fiber', 'Low GI (54)', 'Weight loss friendly', 'Rich antioxidants'],
+          image: 'https://image2url.com/r2/default/images/1770691963438-5c57fd75-9cfc-416e-9e43-d65551adab22.jpeg'
+        },
+        {
+          name: 'Ragi Dosa',
+          tamil: 'ராகி தோசை',
+          emoji: '🥞',
+          description: 'Finger millet crepes with vegetables. Calcium-rich and bone-strengthening.',
+          calories: '200 cal',
+          protein: '7g protein',
+          carbs: '38g carbs',
+          benefits: ['Calcium powerhouse', 'Bone strength', 'Iron-rich', 'Improves digestion'],
+          image: 'https://image2url.com/r2/default/images/1770691931853-800d1b22-1e78-4eec-891b-9ed058e1361f.jpeg'
+        },
+        {
+          name: 'Oats Idli',
+          tamil: 'ஓட்ஸ் இட்லி',
+          emoji: '⚫',
+          description: 'Steamed oats cakes with grated vegetables. High protein and fiber-rich.',
+          calories: '150 cal',
+          protein: '5g protein',
+          carbs: '28g carbs',
+          benefits: ['High fiber', 'Cholesterol reducing', 'Energy boosting', 'Muscle building'],
+          image: 'https://image2url.com/r2/default/images/1770691870747-430acc73-c0c4-4a22-8e75-f34ebfdb1f66.jpeg'
+        },
+        {
+          name: 'Bajra Porridge',
+          tamil: 'கம்பு கஞ்சி',
+          emoji: '🥣',
+          description: 'Pearl millet with milk, jaggery and cardamom. Warming and nutritious.',
+          calories: '280 cal',
+          protein: '9g protein',
+          carbs: '52g carbs',
+          benefits: ['High iron', 'Hemoglobin boost', 'Bone health', 'Warming spices'],
+          image: 'https://image2url.com/r2/default/images/1770692054397-84c437a4-bc26-4de9-adad-f9b093654b10.jpeg'
+        },
+        {
+          name: 'Moong Dal Chilla',
+          tamil: 'பச்சை பருப்பு சிள்ளா',
+          emoji: '🥞',
+          description: 'Green lentil pancake with onions and green chilis. Protein-packed.',
+          calories: '180 cal',
+          protein: '12g protein',
+          carbs: '22g carbs',
+          benefits: ['High protein', 'Easy digestion', 'Antioxidants', 'Vegetarian protein'],
+          image: 'https://image2url.com/r2/default/images/1770692389377-e2cdb7fe-29a6-4463-bcac-01a0f0476150.jpg'
+        },
+        {
+          name: 'Jowar Uttapam',
+          tamil: 'சோளம் உத்தபம்',
+          emoji: '🥘',
+          description: 'Sorghum pancake with tomatoes, onions and sprouts. Mineral-rich.',
+          calories: '220 cal',
+          protein: '8g protein',
+          carbs: '40g carbs',
+          benefits: ['Antioxidants', 'Heart health', 'Gluten-free', 'Mineral-rich'],
+          image: 'https://image2url.com/r2/default/images/1770692487943-8d1cde4b-4991-4e5b-bab2-e23d2209ca24.jpg'
+        }
+      ],
+      lunch: [
+        {
+          name: 'Samai Rice & Dal',
+          tamil: 'சாமை சாதம் & பருப்பு',
+          emoji: '🍚',
+          description: 'Barnyard millet with split yellow lentils, turmeric and curry leaves.',
+          calories: '350 cal',
+          protein: '14g protein',
+          carbs: '62g carbs',
+          benefits: ['Complete protein', 'Lowest GI (32)', 'Weight loss friendly', 'High fiber'],
+          image: 'https://image2url.com/r2/default/images/1770692093453-92ff3149-7e9e-4cad-886f-5ab2f71a2708.jpeg'
+        },
+        {
+          name: 'Varagu Biryani',
+          tamil: 'தினை பிரியாணி',
+          emoji: '🍱',
+          description: 'Foxtail millet layered with vegetables, yogurt and aromatic spices.',
+          calories: '380 cal',
+          protein: '12g protein',
+          carbs: '68g carbs',
+          benefits: ['Nutrient-dense', 'Blood sugar control', 'Rich minerals', 'Traditional recipe'],
+          image: 'https://image2url.com/r2/default/images/1770692889824-b0e00ccc-819b-4cc3-9693-031b8d0e1f9a.webp'
+        },
+        {
+          name: 'Ragi Mudde',
+          tamil: 'ராகி முட்டை',
+          emoji: '⚫',
+          description: 'Finger millet balls served with vegetable sambar and drumstick curry.',
+          calories: '320 cal',
+          protein: '10g protein',
+          carbs: '58g carbs',
+          benefits: ['Traditional Tamil', 'Calcium-rich', 'Iron-rich vegetables', 'Filling meal'],
+          image: 'https://image2url.com/r2/default/images/1770692831765-da809133-5fcf-473b-82c5-db992dcb31e0.jpeg'
+        },
+        {
+          name: 'Toor Dal Curry',
+          tamil: 'தூர் பருப்பு குழம்பு',
+          emoji: '🍛',
+          description: 'Red lentil curry with seasonal vegetables like pumpkin and carrots.',
+          calories: '280 cal',
+          protein: '16g protein',
+          carbs: '45g carbs',
+          benefits: ['Complete protein', 'High fiber', 'Muscle building', 'Digestive benefits'],
+          image: 'https://image2url.com/r2/default/images/1770693003740-97f84739-0470-489e-99f4-de86eb01fb66.jpeg'
+        },
+        {
+          name: 'Chickpea Curry',
+          tamil: 'கொண்டை கறி',
+          emoji: '🍛',
+          description: 'Boiled chickpeas in tomato-based curry with minimal oil and spices.',
+          calories: '320 cal',
+          protein: '18g protein',
+          carbs: '48g carbs',
+          benefits: ['Plant-based protein', 'Mineral-rich', 'Digestion support', 'Budget-friendly'],
+          image: 'https://image2url.com/r2/default/images/1770693016884-d6b58179-fca1-4d61-b2fb-17926b9d959a.jpg'
+        },
+        {
+          name: 'Spinach & Paneer',
+          tamil: 'பசலை & பனீர்',
+          emoji: '🥬',
+          description: 'Cottage cheese in spinach gravy with traditional Tamil spices.',
+          calories: '280 cal',
+          protein: '22g protein',
+          carbs: '12g carbs',
+          benefits: ['Complete protein', 'Calcium-rich', 'Iron from spinach', 'Low carb option'],
+          image: 'https://image2url.com/r2/default/images/1770693176721-847d598d-3da4-4b73-a6a5-936ec99a812f.jpg'
+        }
+      ],
+      dinner: [
+        {
+          name: 'Millet Khichdi',
+          tamil: 'பாளை கிச்சடி',
+          emoji: '🥘',
+          description: 'Mixed millets with moong dal and mild spices. Easy to digest.',
+          calories: '280 cal',
+          protein: '11g protein',
+          carbs: '52g carbs',
+          benefits: ['Easy digest', 'Balances doshas', 'Perfect for dinner', 'Comfort food'],
+          image: 'https://image2url.com/r2/default/images/1770691870747-430acc73-c0c4-4a22-8e75-f34ebfdb1f66.jpeg'
+        },
+        {
+          name: 'Vegetable Stew',
+          tamil: 'காய்கறி பால் குழம்பு',
+          emoji: '🥘',
+          description: 'Mixed vegetables in mild curry with turmeric and ginger.',
+          calories: '150 cal',
+          protein: '6g protein',
+          carbs: '28g carbs',
+          benefits: ['Light meal', 'Anti-inflammatory', 'Rich vegetables', 'Low calorie'],
+          image: 'https://image2url.com/r2/default/images/1770693124365-664f9806-9b0e-476f-812f-b856321a03f6.jpeg'
+        },
+        {
+          name: 'Barley Risotto',
+          tamil: 'வாற்கோதுமை ரிசோட்டோ',
+          emoji: '🍚',
+          description: 'Pearl barley cooked with vegetables and low-fat milk.',
+          calories: '260 cal',
+          protein: '10g protein',
+          carbs: '48g carbs',
+          benefits: ['Ancient grain', 'Gut health', 'Sustained energy', 'Ayurvedic medicine'],
+          image: 'https://image2url.com/r2/default/images/1770692161932-be667b09-ea6f-4288-9d46-4fc31aee4f62.jpeg'
+        },
+        {
+          name: 'Lentil Soup',
+          tamil: 'பருப்பு சூப்',
+          emoji: '🍲',
+          description: 'Red lentil and vegetable soup with turmeric, cumin and black pepper.',
+          calories: '180 cal',
+          protein: '12g protein',
+          carbs: '32g carbs',
+          benefits: ['Warming', 'Easy digest', 'Weight loss', 'High fiber'],
+          image: 'https://image2url.com/r2/default/images/1770692227937-08174798-1bd2-498a-9974-d2ebd3156214.jpeg'
+        },
+        {
+          name: 'Amaranth Porridge',
+          tamil: 'அரளி அரிசி கஞ்சி',
+          emoji: '🥣',
+          description: 'Ancient grain with vegetables, served with mint and cilantro.',
+          calories: '240 cal',
+          protein: '9g protein',
+          carbs: '44g carbs',
+          benefits: ['Complete amino acids', 'Nutrient-dense', 'Supports growth', 'Protein-rich'],
+          image: 'https://image2url.com/r2/default/images/1770693342443-ce8513c8-44bb-45bb-b1c0-1fd4067c0730.jpg'
+        },
+        {
+          name: 'Vegetable Dosa',
+          tamil: 'காய்கறி தோசை',
+          emoji: '🥞',
+          description: 'Rice-lentil crepe with grated vegetables and minimal oil.',
+          calories: '200 cal',
+          protein: '7g protein',
+          carbs: '38g carbs',
+          benefits: ['Probiotic', 'Easy digestion', 'Traditional food', 'Light dinner'],
+          image: 'https://image2url.com/r2/default/images/1770693366970-83da7dbd-899e-46b7-88f8-054b72275af5.jpeg'
+        }
+      ],
+      snacks: [
+        {
+          name: 'Roasted Millet Snack',
+          tamil: 'வறுத்த பாளை',
+          emoji: '🌰',
+          description: 'Popped varagu or samai with dry fruits and minimal salt.',
+          calories: '120 cal',
+          protein: '4g protein',
+          carbs: '22g carbs',
+          benefits: ['Quick energy', 'Satisfying', 'Nutrient-dense', 'Portable snack'],
+          image: 'https://image2url.com/r2/default/images/1770693522394-f8714523-43d9-41f7-88c1-ca555cd6c846.webp'
+        },
+        {
+          name: 'Roasted Chickpeas',
+          tamil: 'வறுத்த கொண்டை',
+          emoji: '🌰',
+          description: 'Spiced roasted chickpeas with turmeric and black pepper.',
+          calories: '140 cal',
+          protein: '8g protein',
+          carbs: '18g carbs',
+          benefits: ['High protein', 'Satisfying crunch', 'Metabolism boost', 'Protein snack'],
+          image: 'https://image2url.com/r2/default/images/1770693611756-2608f4b7-7284-4073-9585-6817d378655d.jpg'
+        },
+        {
+          name: 'Trail Mix',
+          tamil: 'கலந்த பருப்புகள்',
+          emoji: '🥜',
+          description: 'Almonds, cashews, pumpkin seeds and sunflower seeds.',
+          calories: '180 cal',
+          protein: '6g protein',
+          carbs: '12g carbs',
+          benefits: ['Omega-3 rich', 'Heart-healthy', 'Sustains energy', 'Brain food'],
+          image: 'https://image2url.com/r2/default/images/1770693514557-d3dae5eb-1c82-40f6-a01d-c9984c06179b.jpeg'
+        },
+        {
+          name: 'Bajra Laddu',
+          tamil: 'கம்பு லட்டு',
+          emoji: '🍪',
+          description: 'Pearl millet balls with jaggery, peanuts and ghee.',
+          calories: '160 cal',
+          protein: '5g protein',
+          carbs: '24g carbs',
+          benefits: ['Iron-rich', 'Traditional sweet', 'Hemoglobin support', 'Energy ball'],
+          image: 'https://image2url.com/r2/default/images/1770693583647-87ef7c3a-2a6e-461a-b7d4-ae85293c31a0.jpeg'
+        },
+        {
+          name: 'Sprouts Salad',
+          tamil: 'முளைக்கீரை சாலட்',
+          emoji: '🥗',
+          description: 'Mixed sprouted moong with cucumber, tomato and lemon dressing.',
+          calories: '100 cal',
+          protein: '8g protein',
+          carbs: '12g carbs',
+          benefits: ['Enzyme-rich', 'Highest nutrition', 'Immunity boost', 'Raw nutrition'],
+          image: 'https://image2url.com/r2/default/images/1770693749553-f7aaa9c4-f02d-4dd6-95d5-4636f445d038.jpeg'
+        },
+        {
+          name: 'Coconut & Date Bites',
+          tamil: 'தேங்காய் & பேரிச்சை',
+          emoji: '🥥',
+          description: 'Grated coconut with dates and cardamom powder.',
+          calories: '130 cal',
+          protein: '2g protein',
+          carbs: '26g carbs',
+          benefits: ['Natural energy', 'Heart-healthy', 'Satisfying sweet', 'No added sugar'],
+          image: 'https://image2url.com/r2/default/images/1770693805070-1c40afc6-320e-4aff-861e-20e2b692bfd1.jpg'
+        }
+      ],
+      grains: [
+        {
+          name: 'Varagu (Foxtail Millet)',
+          tamil: 'தினை',
+          emoji: '🌾',
+          description: 'Ancient millet with exceptional nutritional profile and fiber content.',
+          calories: '350',
+          protein: '12.3g',
+          carbs: 'High fiber',
+          benefits: ['High fiber', 'Low GI (54)', 'Weight loss', 'Antioxidants'],
+          image: 'https://image2url.com/r2/default/images/1770693888717-3ffd4a4e-ef1b-4299-8708-0119d6752159.jpeg'
+        },
+        {
+          name: 'Samai (Barnyard Millet)',
+          tamil: 'சாமை',
+          emoji: '🌾',
+          description: 'Most nutrient-dense millet, lowest glycemic index.',
+          calories: '344',
+          protein: '12.3g',
+          carbs: '8.4g fiber',
+          benefits: ['Lowest GI (32)', 'Highest fiber', 'Weight loss', 'Iron-rich'],
+          image: 'https://image2url.com/r2/default/images/1770693960395-8b0f4837-deb2-43cc-9d1a-0e428cc8abbc.jpeg'
+        },
+        {
+          name: 'Ragi (Finger Millet)',
+          tamil: 'ராகி',
+          emoji: '⚫',
+          description: 'Calcium powerhouse, prevents osteoporosis and supports bone health.',
+          calories: '328',
+          protein: '7.3g',
+          carbs: 'Low',
+          benefits: ['Highest calcium', 'Bone health', 'Iron-rich', 'Lactation support'],
+          image: 'https://image2url.com/r2/default/images/1770693936436-0bca1c84-9ab6-4b54-bd20-a20a733b7c15.jpg'
+        },
+        {
+          name: 'Jowar (Sorghum)',
+          tamil: 'சோளம்',
+          emoji: '🟨',
+          description: 'Gluten-free grain with antioxidant benefits and heart health.',
+          calories: '329',
+          protein: '11.0g',
+          carbs: '6.4g fiber',
+          benefits: ['Antioxidants', 'Gluten-free', 'Heart health', 'Anti-inflammatory'],
+          image: 'https://image2url.com/r2/default/images/1770694062111-2c5ab741-d1fb-4592-8bf8-7c5852a00b6f.jpg'
+        },
+        {
+          name: 'Bajra (Pearl Millet)',
+          tamil: 'கம்பு',
+          emoji: '🟤',
+          description: 'Iron-rich millet, particularly beneficial for women and anemia.',
+          calories: '378',
+          protein: '11.6g',
+          carbs: 'Warming',
+          benefits: ['High iron', 'Anemia prevention', 'Women health', 'Bone density'],
+          image: 'https://image2url.com/r2/default/images/1770693960395-8b0f4837-deb2-43cc-9d1a-0e428cc8abbc.jpeg'
+        },
+        {
+          name: 'Kambu (Black Millet)',
+          tamil: 'கம்பு',
+          emoji: '⚫',
+          description: 'Traditional Tamil grain with exceptional minerals and thyroid support.',
+          calories: '383',
+          protein: '12.5g',
+          carbs: 'High mineral',
+          benefits: ['Thyroid support', 'Immunity boost', 'Energy-giving', 'Cooling properties'],
+          image: 'https://image2url.com/r2/default/images/1770694160327-c0e6f401-f885-4b74-b6a9-0a08019ad22c.jpeg'
+        },
+        {
+          name: 'Oats (Avoil)',
+          tamil: 'ஓட்ஸ்',
+          emoji: '🤍',
+          description: 'Modern superfood with cholesterol-reducing beta-glucan.',
+          calories: '389',
+          protein: '16.9g',
+          carbs: '10.6g fiber',
+          benefits: ['Cholesterol-lowering', 'Heart health', 'High protein', 'Sustained energy'],
+          image: 'https://image2url.com/r2/default/images/1770694196363-b542d477-e1f4-4deb-bf85-358988947142.jpg'
+        },
+        {
+          name: 'Amaranth (Keerai)',
+          tamil: 'அமரந்த்',
+          emoji: '💜',
+          description: 'Ancient grain with complete amino acid profile.',
+          calories: '371',
+          protein: '13.6g',
+          carbs: 'Complete amino acids',
+          benefits: ['Complete protein', 'Calcium-rich', 'Muscle building', 'Gluten-free'],
+          image: 'https://image2url.com/r2/default/images/1770694160327-c0e6f401-f885-4b74-b6a9-0a08019ad22c.jpeg'
+        },
+        {
+          name: 'Brown Rice',
+          tamil: 'பழுப்பு அரிசி',
+          emoji: '🟤',
+          description: 'Whole grain rice with bran and germ for better nutrition.',
+          calories: '365',
+          protein: '8.0g',
+          carbs: '3.5g fiber',
+          benefits: ['B-vitamins', 'High fiber', 'Metabolism boost', 'Satisfying carbs'],
+          image: 'https://image2url.com/r2/default/images/1770694386845-bf20610d-08ea-4ea5-9802-c40131b00274.jpg'
+        },
+        {
+          name: 'Barley (Yavanam)',
+          tamil: 'வாற்கோதுமை',
+          emoji: '🟡',
+          description: 'Medicinal grain used in Ayurveda for centuries.',
+          calories: '354',
+          protein: '12.5g',
+          carbs: '8.0g fiber',
+          benefits: ['Immunity boost', 'Kidney health', 'Cooling properties', 'Ayurvedic medicine'],
+          image: 'https://image2url.com/r2/default/images/1770694627969-e9a9868d-e917-4ca7-9c2e-79c6296d5f6f.jpg'
+        }
+      ]
+    };
+
+    // Function to create food cards
+    function createFoodCard(food) {
+      return `
+        <div class="food-card">
+          <div class="food-image">
+            <img src="${food.image}" alt="${food.name}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23005049%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Poppins%22 font-size=%2248%22 fill=%22white%22%3E${food.emoji}%3C/text%3E%3C/svg%3E'" />
+          </div>
+          <div class="food-content">
+            <div class="food-name">${food.emoji} ${food.name}</div>
+            <div class="food-tamil">${food.tamil}</div>
+            <div class="food-description">${food.description}</div>
+            <div class="food-nutrition">
+              <div class="nutrition-badge">${food.calories}</div>
+              <div class="nutrition-badge">${food.protein}</div>
+              <div class="nutrition-badge">${food.carbs}</div>
+            </div>
+            <div class="food-benefits">
+              ${food.benefits.map(b => `<div class="benefit-item">✓ ${b}</div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Populate food grids
+    function populateFoodGrids() {
+      document.getElementById('breakfastGrid').innerHTML = foodDatabase.breakfast.map(createFoodCard).join('');
+      document.getElementById('lunchGrid').innerHTML = foodDatabase.lunch.map(createFoodCard).join('');
+      document.getElementById('dinnerGrid').innerHTML = foodDatabase.dinner.map(createFoodCard).join('');
+      document.getElementById('snacksGrid').innerHTML = foodDatabase.snacks.map(createFoodCard).join('');
+      document.getElementById('grainsGrid').innerHTML = foodDatabase.grains.map(createFoodCard).join('');
+    }
+
+    // Create meal plan table
+    function createMealPlanTable() {
+      const meals = ['Breakfast', 'Lunch', 'Dinner'];
+      const weekPlan = {
+        'Breakfast': ['Varagu Upma', 'Ragi Dosa', 'Oats Idli', 'Bajra Porridge', 'Moong Dal Chilla', 'Jowar Uttapam', 'Varagu Upma'],
+        'Lunch': ['Samai Rice & Dal', 'Varagu Biryani', 'Ragi Mudde', 'Toor Dal Curry', 'Chickpea Curry', 'Spinach & Paneer', 'Samai Rice & Dal'],
+        'Dinner': ['Millet Khichdi', 'Vegetable Stew', 'Barley Risotto', 'Lentil Soup', 'Amaranth Porridge', 'Vegetable Dosa', 'Millet Khichdi']
+      };
+
+      const tbody = document.getElementById('mealTableBody');
+      meals.forEach(meal => {
+        const row = `
+          <tr>
+            <td>${meal}</td>
+            ${weekPlan[meal].map(m => `<td>${m}</td>`).join('')}
+          </tr>
+        `;
+        tbody.innerHTML += row;
+      });
+    }
+
+    // Initialize page
+    window.addEventListener('load', () => {
+      populateFoodGrids();
+      createMealPlanTable();
+    });
+
+    // ============= DOCTOR / NUTRITIONIST FINDER =============
+    function showDoctorModal() {
+      document.getElementById('doctorModalOverlay').style.display = 'flex';
+    }
+
+    function hideDoctorModal() {
+      document.getElementById('doctorModalOverlay').style.display = 'none';
+      document.getElementById('doctorResultsContainer').innerHTML = '';
+      document.getElementById('doctorModalSub').textContent = 'Results based on your location';
+    }
+
+    function haversineDistance(lat1, lon1, lat2, lon2) {
+      const toRad = v => v * Math.PI / 180;
+      const R = 6371; // km
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon/2) * Math.sin(dLon/2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function renderDoctorResults(results, userLat, userLon) {
+      const container = document.getElementById('doctorResultsContainer');
+      if (!results || results.length === 0) {
+        container.innerHTML = '<div style="padding:12px;color:#666">No nearby nutritionists found. Try increasing location permissions or search radius.</div>';
+        return;
+      }
+
+      container.innerHTML = results.map(r => {
+        const name = r.name || 'Unknown Provider';
+        const addr = [r.tags && r.tags['addr:housenumber'], r.tags && r.tags['addr:street'], r.tags && r.tags['addr:city']].filter(Boolean).join(', ');
+        const phone = (r.tags && (r.tags.phone || r.tags['contact:phone'] || r.tags.telephone)) || '';
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lon}`;
+        const dist = (r.distance || 0).toFixed(2);
+        return `
+          <div class="doctor-item">
+            <div class="doctor-meta">
+              <div style="font-weight:700;color:var(--primary)">${name}</div>
+              <div style="font-size:13px;color:#555;margin-top:6px">${addr || 'Address not available'}</div>
+              <div style="font-size:13px;color:#555;margin-top:6px">${phone ? ('☎ ' + phone) : ''}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="doctor-distance">${dist} km</div>
+              <div style="margin-top:8px"><a class="btn-primary" href="${mapsUrl}" target="_blank" rel="noopener">Open in Maps</a></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('doctorModalSub').textContent = `Found ${results.length} nearby providers`;
+      showDoctorModal();
+    }
+
+    async function findNearbyNutritionists() {
+      const container = document.getElementById('doctorResultsContainer');
+      container.innerHTML = '<div style="padding:12px;color:#666">Locating you and searching for nearby providers…</div>';
+      showDoctorModal();
+
+      if (!navigator.geolocation) {
+        container.innerHTML = '<div style="padding:12px;color:#b00">Geolocation is not supported by your browser.</div>';
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        const radius = 5000; // meters
+
+        const overpassQuery = `[out:json][timeout:25];(node(around:${radius},${lat},${lon})[amenity~"clinic|doctors|hospital"];way(around:${radius},${lat},${lon})[amenity~"clinic|doctors|hospital"];node(around:${radius},${lat},${lon})[healthcare];way(around:${radius},${lat},${lon})[healthcare];);out center;`;
+
+        try {
+          const resp = await fetch('https://overpass-api.de/api/interpreter', {
+            method: 'POST',
+            body: overpassQuery,
+            headers: { 'Content-Type': 'text/plain' }
+          });
+          const data = await resp.json();
+          const elements = (data && data.elements) || [];
+
+          const mapped = elements.map(el => {
+            const lat2 = el.lat || (el.center && el.center.lat);
+            const lon2 = el.lon || (el.center && el.center.lon);
+            const name = (el.tags && (el.tags.name || el.tags.operator)) || 'Unknown Provider';
+            const tags = el.tags || {};
+            return { id: el.id, name, lat: lat2, lon: lon2, tags };
+          }).filter(e => e.lat && e.lon);
+
+          mapped.forEach(m => { m.distance = haversineDistance(lat, lon, m.lat, m.lon); });
+
+          // Prefer providers with nutrition/diet keywords in name or tags
+          const nutritionMatches = mapped.filter(m => {
+            const combined = ((m.tags && m.tags.name) || m.name || '').toString().toLowerCase() + ' ' + JSON.stringify(m.tags || {});
+            return /nutrition|diet|dietitian|nutritionist|weight|obesity|dietary/.test(combined);
+          });
+
+          const results = (nutritionMatches.length ? nutritionMatches : mapped).sort((a, b) => a.distance - b.distance).slice(0, 10);
+
+          renderDoctorResults(results, lat, lon);
+        } catch (err) {
+          console.error(err);
+          container.innerHTML = '<div style="padding:12px;color:#b00">Error searching nearby providers. Try again later.</div>';
+        }
+
+      }, (err) => {
+        console.error(err);
+        const container = document.getElementById('doctorResultsContainer');
+        container.innerHTML = '<div style="padding:12px;color:#b00">Location permission denied or unavailable. Please enable location or try again.</div>';
+      }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
+    }
+  </script>
+</body>
+</html>
